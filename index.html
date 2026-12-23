@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#151610">
+<meta name="description" content="STARFORGE CLASSIC — old-school FPS action inspired by the classic era. Play offline with bots or connect over LAN.">
+<title>STARFORGE CLASSIC — The Old Era Never Ended</title>
+<style>
+:root{--bg:#11120e;--panel:#202117;--panel2:#292a1d;--gold:#e4c35e;--gold2:#a98a36;--text:#f4f0dc;--muted:#b9b49c;--red:#9d3025;--line:#76683a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#171811ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:1000;font-style:italic;letter-spacing:1px;color:var(--gold);font-size:25px;text-shadow:1px 2px #000}.brand small{display:block;font-size:9px;letter-spacing:4px;color:#eee5c7;font-style:normal}
+nav{display:flex;gap:24px;align-items:center;font-size:12px;font-weight:800;text-transform:uppercase;color:#e4d7a7}nav a:hover{color:#fff}.nav-cta,.btn{display:inline-block;padding:11px 18px;border:1px solid var(--gold2);background:linear-gradient(#51472a,#262719);color:#ffe59a;font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.5px;box-shadow:inset 0 1px #ffffff22;cursor:pointer}
+.hero{position:relative;min-height:590px;display:flex;align-items:center;overflow:hidden;border-bottom:2px solid var(--gold2);background:linear-gradient(90deg,#10110eeF 0%,#10110eb8 48%,#10110e40 100%),url('assets/starforge-2.webp') center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 35%);pointer-events:none}.hero-content{position:relative;z-index:1;padding:75px 0;max-width:680px}.eyebrow{color:var(--gold);font-weight:900;letter-spacing:4px;font-size:12px}.hero h1{font-size:clamp(42px,7vw,82px);line-height:.95;margin:18px 0;text-transform:uppercase;font-style:italic;text-shadow:3px 4px #000}.hero h1 span{color:var(--gold)}.hero p{max-width:570px;color:#e1dcc8;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.primary{background:linear-gradient(#a63b2c,#5b1d17);border-color:#d36b46;color:white}.subnote{font-size:11px;color:var(--muted);margin-top:15px}
+section{padding:76px 0}.section-head{text-align:center;margin-bottom:36px}.section-head .eyebrow{font-size:11px}.section-head h2{font-size:clamp(27px,4vw,42px);margin:7px 0;text-transform:uppercase;font-style:italic}.section-head p{color:var(--muted);max-width:650px;margin:0 auto}
+.stats{background:#1a1b13;border-top:1px solid #4e472b;border-bottom:1px solid #4e472b}.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;text-align:center}.stat strong{display:block;font-size:25px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#292a1f,#191a14);border:1px solid #625832;padding:22px;min-height:170px;box-shadow:0 8px 20px #0004}.card .ico{font-size:25px;color:var(--gold)}.card h3{margin:8px 0 5px;color:#f0d77d;text-transform:uppercase;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.modes{background:linear-gradient(180deg,#171811,#11120e)}.modegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mode{border:1px solid #5e542e;background:#222318;padding:15px 17px;color:#e8dba8;font-weight:800;font-size:13px}.mode span{color:var(--gold);margin-right:8px}
+.botbox{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.botbox img{width:100%;border:1px solid var(--gold2);box-shadow:0 12px 30px #0008}.levels{display:grid;gap:9px;margin-top:18px}.level{display:flex;justify-content:space-between;gap:15px;padding:10px 13px;background:#232419;border-left:3px solid var(--gold2);font-size:13px}.level b{color:var(--gold)}.level.impossible{border-left-color:#c64a37;background:#2a1b17}.level.impossible b{color:#ff9b79}
+.gallery{background:#191a13}.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.shot{border:1px solid #65582f;background:#222;padding:5px;cursor:pointer;overflow:hidden}.shot img{width:100%;display:block;transition:transform .35s}.shot:hover img{transform:scale(1.035)}.shot p{margin:8px 8px 5px;color:#dfcc8d;font-size:12px;font-weight:800;text-transform:uppercase}
+.offline{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.offline h2{font-size:clamp(28px,4vw,43px);line-height:1.05;text-transform:uppercase;font-style:italic}.offline p{color:var(--muted)}.quote{border:1px solid var(--gold2);background:#222318;padding:26px;color:#f2d878;font-size:22px;font-weight:900;font-style:italic;text-transform:uppercase}
+footer{padding:35px 0;background:#090a07;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot b{color:var(--gold)}
+#lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center;padding:25px}#lightbox.open{display:flex}#lightbox img{max-width:min(1100px,95vw);max-height:88vh;border:2px solid var(--gold)}#lightbox button{position:absolute;right:25px;top:18px;background:#222;color:#fff;border:1px solid var(--gold);font-size:24px;padding:5px 13px;cursor:pointer}
+@media(max-width:800px){nav{gap:12px;font-size:10px}.nav-cta{display:none}.cards,.modegrid{grid-template-columns:repeat(2,1fr)}.botbox,.offline{grid-template-columns:1fr}.hero{min-height:540px}.statgrid{grid-template-columns:repeat(2,1fr);row-gap:25px}}
+@media(max-width:520px){.nav{height:auto;min-height:65px;flex-wrap:wrap;padding:12px 0}nav{width:100%;justify-content:space-between;order:2}.brand{font-size:21px}.hero{min-height:510px}.hero-content{padding:55px 0}.hero p{font-size:15px}.cards,.modegrid,.shots{grid-template-columns:1fr}section{padding:55px 0}.statgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home">STARFORGE <small>CLASSIC</small></a>
+<nav><a href="#features">Features</a><a href="#modes">Game modes</a><a href="#bots">Bots</a><a href="#screenshots">Screenshots</a></nav>
+<a class="nav-cta" href="#play">Enter the battlefield</a>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="hero-content">
+<div class="eyebrow">2001–2007. REBORN IN 2026.</div>
+<h1>The old era<br>never <span>ended.</span></h1>
+<p>Classic-inspired FPS action with familiar rooms, intense matches, offline bot battles and LAN play. Step back into the old-school atmosphere with STARFORGE CLASSIC.</p>
+<div class="actions"><a class="btn primary" href="#play">Discover the game</a><a class="btn" href="#screenshots">View screenshots</a></div>
+<div class="subnote">A community-driven tribute to the classic FPS era.</div>
+</div></div></section>
+<section class="stats"><div class="wrap statgrid">
+<div class="stat"><strong>9</strong><span>Game modes</span></div><div class="stat"><strong>OFFLINE</strong><span>Bot matches</span></div><div class="stat"><strong>LAN</strong><span>Local multiplayer</span></div><div class="stat"><strong>CLASSIC</strong><span>Old-school spirit</span></div>
+</div></section>
+<section id="features"><div class="wrap"><div class="section-head"><div class="eyebrow">BUILT FOR THE CLASSIC FPS FEEL</div><h2>Enter the battlefield</h2><p>Familiar room-based play, configurable matches and plenty of ways to enjoy the game solo or with others.</p></div>
+<div class="cards">
+<div class="card"><div class="ico">⚔</div><h3>Offline bot matches</h3><p>Play without an internet connection and take on AI opponents across supported game modes.</p></div>
+<div class="card"><div class="ico">⌘</div><h3>LAN multiplayer</h3><p>Create or join rooms on your local network. Rooms can appear in the room list for other LAN players.</p></div>
+<div class="card"><div class="ico">▣</div><h3>Classic room system</h3><p>Create rooms, choose maps and modes, set player limits, use passwords and configure match rules.</p></div>
+<div class="card"><div class="ico">▤</div><h3>Weapon storage</h3><p>Prepare your loadout in the lobby before the match, with familiar storage-style organization.</p></div>
+<div class="card"><div class="ico">☏</div><h3>In-game chat</h3><p>Chat with players and encounter bots that can send randomized messages and playful trash-talk.</p></div>
+<div class="card"><div class="ico">★</div><h3>Classic atmosphere</h3><p>CrossFire- and Counter-Strike-era inspiration across the interface, match flow and audio style.</p></div>
+</div></div></section>
+<section class="modes" id="modes"><div class="wrap"><div class="section-head"><div class="eyebrow">PICK YOUR FIGHT</div><h2>Game modes</h2><p>From team battles to unusual showdowns, choose the match that fits your mood.</p></div>
+<div class="modegrid">
+<div class="mode"><span>01</span> Bomb Defusal</div><div class="mode"><span>02</span> Free For All — Friend or Foe</div><div class="mode"><span>03</span> Team Deathmatch</div>
+<div class="mode"><span>04</span> WipeOut</div><div class="mode"><span>05</span> Team Elimination</div><div class="mode"><span>06</span> Mutation Mode</div>
+<div class="mode"><span>07</span> Mutation Mode Extreme</div><div class="mode"><span>08</span> Police VS Thief</div><div class="mode"><span>09</span> Battle Royale</div>
+</div></div></section>
+<section id="bots"><div class="wrap botbox">
+<div><div class="eyebrow">OFFLINE TRAINING</div><h2>Warm up against the impossible.</h2><p>Choose your bot difficulty, from beginner-friendly opponents to the notorious Impossible AI. The toughest bots are designed as a serious warmup challenge, with highly accurate aim, armor, advanced movement, bunny hopping, parkour and randomized chat lines.</p>
+<div class="levels">
+<div class="level"><span>Easy</span><b>Beginner-friendly</b></div><div class="level"><span>Normal</span><b>Balanced challenge</b></div><div class="level"><span>Hard</span><b>Sharper opponents</b></div><div class="level"><span>Expert</span><b>Advanced challenge</b></div><div class="level impossible"><span>Impossible — GOD PLAYER</span><b>Extreme challenge</b></div>
+</div></div>
+<img src="assets/starforge-6.webp" alt="STARFORGE CLASSIC gameplay screenshot">
+</div></section>
+<section class="gallery" id="screenshots"><div class="wrap"><div class="section-head"><div class="eyebrow">A LOOK INSIDE</div><h2>Game screenshots</h2><p>Explore the launcher, lobby, room setup and in-game action.</p></div>
+<div class="shots">
+<div class="shot"><img src="assets/starforge-1.webp" alt="Game updater" onclick="showImage(this.src)"><p>Game updater</p></div>
+<div class="shot"><img src="assets/starforge-2.webp" alt="Player name screen" onclick="showImage(this.src)"><p>Player name screen</p></div>
+<div class="shot"><img src="assets/starforge-3.webp" alt="Room list lobby" onclick="showImage(this.src)"><p>Room list lobby</p></div>
+<div class="shot"><img src="assets/starforge-4.webp" alt="Create room screen" onclick="showImage(this.src)"><p>Create a room</p></div>
+<div class="shot"><img src="assets/starforge-5.webp" alt="Battle Royale room" onclick="showImage(this.src)"><p>Battle Royale room</p></div>
+<div class="shot"><img src="assets/starforge-6.webp" alt="Battle Royale gameplay" onclick="showImage(this.src)"><p>Battle Royale gameplay</p></div>
+<div class="shot"><img src="assets/starforge-7.webp" alt="First person shooter gameplay" onclick="showImage(this.src)"><p>Classic FPS gameplay</p></div>
+</div></div></section>
+<section id="play"><div class="wrap offline">
+<div><div class="eyebrow">YOUR MATCH. YOUR RULES.</div><h2>The old-school feeling never goes offline.</h2><p>Play solo against bots, warm up for competitive matches, or connect with friends over LAN. STARFORGE CLASSIC brings the classic room-based FPS experience into one place.</p><p><b>Get STARFORGE CLASSIC:</b> Download the game files from the official MediaFire folder.</p><a class="btn primary" href="https://www.mediafire.com/folder/cveijol3zrntv/StarForgeClassic" target="_blank" rel="noopener noreferrer">Download STARFORGE CLASSIC</a></div>
+<div class="quote">“No internet? No problem. The CrossFire feeling never goes offline.”</div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><b>STARFORGE CLASSIC</b><br>2001–2007. Reborn in 2026.</div><div>Fan-made classic FPS project. Not affiliated with or endorsed by the owners of Counter-Strike or CrossFire.<br>Replace this footer with your official contact and release links.</div></div></footer>
+<div id="lightbox" onclick="hideImage()"><button aria-label="Close">×</button><img id="lightbox-img" alt="Expanded game screenshot"></div>
+<script>
+function showImage(src){const box=document.getElementById('lightbox');document.getElementById('lightbox-img').src=src;box.classList.add('open')}
+function hideImage(){document.getElementById('lightbox').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideImage()});
+</script>
+</body></html>
